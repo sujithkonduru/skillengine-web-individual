@@ -13,6 +13,11 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  Trophy,
+  Medal,
+  Crown,
+  UserRound,
+  XCircle,
   X,
 } from "lucide-react";
 import Brand from "./components/Brand.jsx";
@@ -287,6 +292,175 @@ function Learning() {
   );
 }
 
+const successSteps = [
+  { title: "Create Your Profile", gain: "A personalized career starting point", icon: UserRound, preview: "Your career profile" },
+  { title: "Upload Your Resume", gain: "Resume insights and extracted skills", icon: FileSearch, preview: "Resume understood" },
+  { title: "Discover Your Skills", gain: "Clear understanding of current capabilities", icon: BrainCircuit, preview: "Skills mapped" },
+  { title: "Explore Career Opportunities", gain: "Better career direction and role clarity", icon: Compass, preview: "Roles matched" },
+  { title: "Set Career Goals", gain: "A focused career objective", icon: Target, preview: "Goal selected" },
+  { title: "Skill Gap Analysis", gain: "Clear understanding of missing skills", icon: BarChart3, preview: "Gaps identified" },
+  { title: "AI Skill Assessment", gain: "Measurable skill performance", icon: TrendingUp, preview: "78% readiness" },
+  { title: "AI Interview Practice", gain: "Better interview readiness and confidence", icon: Mic2, preview: "Response feedback" },
+  { title: "Performance Report", gain: "A measurable picture of career readiness", icon: Trophy, preview: "Progress report" },
+  { title: "Personalized Learning Roadmap", gain: "Clear next steps for improvement", icon: Sparkles, preview: "Weekly plan ready" },
+  { title: "Practice, Improve & Reassess", gain: "Continuous improvement and better preparation", icon: Check, preview: "Journey in progress" },
+];
+
+function AnimatedJourney() {
+  return (
+    <section className="success-journey section-wrap" id="success-journey">
+      <motion.div className="success-heading" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }}>
+        <span className="section-index">08 / YOUR SKILLENGINE JOURNEY</span>
+        <h2>From start to success.</h2>
+        <p>Every step adds clarity, direction and measurable progress to your career preparation.</p>
+      </motion.div>
+      <div className="journey-timeline">
+        <motion.div className="journey-progress" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 1.8, ease: "easeOut" }} />
+        {successSteps.map(({ title, gain, icon: Icon, preview }, index) => (
+          <motion.article
+            className={`success-step ${index === successSteps.length - 1 ? "final-step" : ""}`}
+            key={title}
+            initial={{ opacity: 0, x: index % 2 ? 24 : -24, y: 12 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.46, delay: Math.min(index * 0.035, 0.18) }}
+          >
+            <div className="success-marker"><span>{String(index + 1).padStart(2, "0")}</span></div>
+            <div className="success-icon"><Icon size={20} /></div>
+            <div className="success-copy">
+              <h3>{title}</h3>
+              <p><b>Gain:</b> {gain}</p>
+            </div>
+            <div className="success-preview"><Sparkles size={13} /><span>{preview}</span></div>
+          </motion.article>
+        ))}
+      </div>
+      <motion.div className="journey-outcome" initial={{ opacity: 0, y: 24, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6 }}>
+        <span className="outcome-label"><Trophy size={18} /> CAREER-READY OUTCOME</span>
+        <h3>From Understanding Your Skills to Becoming Career-Ready – Your Entire Journey, One Platform.</h3>
+        <div className="outcome-list">
+          {["Better career clarity", "Identified skill gaps", "Improved technical skills", "Interview confidence", "Measurable performance", "Personalized learning direction"].map((outcome) => (
+            <span key={outcome}><Check size={14} /> {outcome}</span>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+const traditionalItems = [
+  "Prepares without a structured skill analysis",
+  "Uses random learning resources",
+  "May not know which skills are missing",
+  "Practices interviews without measurable feedback",
+  "Has limited visibility into improvement",
+  "Finds it difficult to track career readiness",
+];
+
+const skillEngineItems = [
+  "Starts with AI-powered resume analysis",
+  "Understand current skills and strengths",
+  "Gets personalized career recommendations",
+  "Identifies specific skill gaps",
+  "Practices through AI assessments and interviews",
+  "Receives clear performance reports",
+  "Follows a personalized learning roadmap",
+  "Tracks progress through reassessments",
+];
+
+function PreparationComparison() {
+  return (
+    <section className="comparison section-wrap" id="comparison">
+      <motion.div className="comparison-heading" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }}>
+        <span className="section-index">09 / PREPARATION COMPARED</span>
+        <h2>Two Candidates. Two Different Preparation Journeys.</h2>
+      </motion.div>
+      <div className="comparison-grid">
+        <motion.article className="comparison-column traditional" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
+          <div className="candidate-heading"><span className="candidate-avatar"><UserRound size={22} /></span><div><small>TRADITIONAL PREPARATION</small><h3>Prepare alone</h3></div></div>
+          <div className="comparison-list">
+            {traditionalItems.map((item) => <div key={item}><XCircle size={17} /><span>{item}</span></div>)}
+          </div>
+        </motion.article>
+        <motion.article className="comparison-column skillengine" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
+          <div className="candidate-heading"><span className="candidate-avatar"><Sparkles size={22} /></span><div><small>SKILLENGINE PREPARATION</small><h3>Prepare with direction</h3></div></div>
+          <div className="comparison-list">
+            {skillEngineItems.map((item) => <div key={item}><Check size={17} /><span>{item}</span></div>)}
+          </div>
+        </motion.article>
+      </div>
+      <motion.p className="comparison-conclusion" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
+        Don&apos;t Just Prepare. <span>Prepare With Direction.</span>
+      </motion.p>
+    </section>
+  );
+}
+
+function AnimatedScore() {
+  const [score, setScore] = useState(0);
+  useEffect(() => {
+    let frame;
+    const duration = 900;
+    const started = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - started) / duration, 1);
+      setScore(Math.round(98 * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return <strong>{score}<small>/100</small></strong>;
+}
+
+function RankLeaderboard() {
+  return (
+    <section className="leaderboard section-wrap" id="leaderboard">
+      <motion.div className="leaderboard-heading" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }}>
+        <span className="section-index">10 / SKILLENGINE ACHIEVERS</span>
+        <h2>From Preparation to Performance – Celebrate Your Progress.</h2>
+        <p>Sample Leaderboard — illustrative demo data, not verified real learner achievements.</p>
+      </motion.div>
+      <div className="leaderboard-layout">
+        <motion.article className="rank-first" initial={{ opacity: 0, scale: 0.94, y: 25 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55 }}>
+          <div className="celebration" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((item) => <i key={item} />)}
+          </div>
+          <div className="rank-crown"><Crown size={22} /></div>
+          <span className="rank-number">#1</span>
+          <motion.div className="trophy" animate={{ y: [0, -5, 0], rotate: [-1, 1, -1] }} transition={{ duration: 3.2, repeat: Infinity }}>
+            <Trophy size={58} strokeWidth={1.7} />
+          </motion.div>
+          <div className="achiever-avatar"><span>SA</span></div>
+          <h3>SkillEngine Achiever</h3>
+          <div className="achiever-score"><AnimatedScore /></div>
+          <div className="leaderboard-skills">
+            {[["Technical", 98], ["Communication", 96], ["Problem Solving", 97], ["Interview", 95]].map(([label, value]) => (
+              <div key={label}><div><span>{label}</span><b>{value}%</b></div><i><motion.em initial={{ width: 0 }} whileInView={{ width: `${value}%` }} viewport={{ once: true }} transition={{ duration: 0.75 }} /></i></div>
+            ))}
+          </div>
+        </motion.article>
+        <div className="rank-podium">
+          {[
+            { rank: "#2", name: "Sample Achiever", score: "94", medal: "silver" },
+            { rank: "#3", name: "Sample Achiever", score: "91", medal: "bronze" },
+          ].map(({ rank, name, score, medal }) => (
+            <motion.article className={`rank-other ${medal}`} key={rank} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }}>
+              <span className="other-rank">{rank}</span>
+              <span className="other-avatar"><Medal size={19} /></span>
+              <div><h3>{name}</h3><small>Illustrative score</small></div>
+              <strong>{score}<small>/100</small></strong>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+      <motion.p className="leaderboard-message" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
+        Your Progress Deserves Recognition. <span>Your Next Achievement Starts Here.</span>
+      </motion.p>
+    </section>
+  );
+}
+
 function FinalCTA() {
   return (
     <section className="final-cta section-wrap" id="get-started">
@@ -325,6 +499,9 @@ export default function App() {
         <WorkflowSection />
         <Performance />
         <Learning />
+        <AnimatedJourney />
+        <PreparationComparison />
+        <RankLeaderboard />
         <FAQSection />
       </main>
       <FinalCTA />

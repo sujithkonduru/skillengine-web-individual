@@ -722,6 +722,347 @@ img { display: block; max-width: 100%; }
   }
 }
 
+/* Animated career journey */
+.success-journey,
+.comparison,
+.leaderboard {
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+}
+.success-heading,
+.comparison-heading,
+.leaderboard-heading {
+  max-width: 820px;
+  margin-bottom: 38px;
+}
+.success-heading h2,
+.comparison-heading h2,
+.leaderboard-heading h2 {
+  margin: 0;
+  font-size: clamp(42px, 4.2vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+.success-heading p,
+.leaderboard-heading p {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-left: 30px;
+}
+.journey-progress {
+  position: absolute;
+  z-index: 0;
+  left: 48px;
+  top: 28px;
+  bottom: 28px;
+  width: 3px;
+  transform-origin: top;
+  border-radius: 3px;
+  background: linear-gradient(var(--orange), #ffc58e);
+}
+.success-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 38px 48px 1fr 170px;
+  align-items: center;
+  gap: 14px;
+  min-height: 86px;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.success-marker {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--orange);
+  box-shadow: 0 0 0 1px #f6d3b8;
+  font-size: 9px;
+  font-weight: 850;
+}
+.success-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #efded0;
+  border-radius: 12px;
+  color: var(--orange);
+  background: #fffaf6;
+}
+.success-copy h3 { margin: 0 0 5px; font-size: 17px; letter-spacing: -.5px; }
+.success-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.success-copy p b { color: #b75413; }
+.success-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #b75413;
+  background: var(--orange-pale);
+  font-size: 10px;
+  font-weight: 800;
+}
+.final-step .success-marker {
+  background: #242424;
+  box-shadow: 0 0 0 1px #242424, 0 8px 20px rgba(36,36,36,.14);
+}
+.journey-outcome {
+  position: relative;
+  margin: 42px 0 0 68px;
+  padding: 34px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(125deg, #df6816, #ff9a3d);
+  box-shadow: 0 20px 44px rgba(244,123,32,.18);
+}
+.outcome-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+.journey-outcome h3 {
+  max-width: 790px;
+  margin: 14px 0 22px;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+.outcome-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.outcome-list span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 9px;
+  background: rgba(255,255,255,.10);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* Preparation comparison */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+}
+.comparison-column { min-height: 470px; padding: 28px; }
+.comparison-column.traditional { background: #fafafa; border-right: 1px solid var(--line); }
+.comparison-column.skillengine { background: linear-gradient(145deg, #fffaf6, #fff1e5); }
+.candidate-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.candidate-avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: #777;
+  background: #eee;
+}
+.skillengine .candidate-avatar { color: #fff; background: var(--orange); box-shadow: 0 8px 20px rgba(244,123,32,.22); }
+.candidate-heading small { color: #999; font-size: 9px; font-weight: 850; letter-spacing: 1.2px; }
+.skillengine .candidate-heading small { color: #c65b15; }
+.candidate-heading h3 { margin: 5px 0 0; font-size: 18px; }
+.comparison-list { display: grid; gap: 4px; margin-top: 14px; }
+.comparison-list div {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #666;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(238,230,222,.75);
+}
+.comparison-list svg { color: #aaa; }
+.skillengine .comparison-list div { color: #444; }
+.skillengine .comparison-list svg { color: var(--orange); }
+.comparison-conclusion {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 850;
+  letter-spacing: -2px;
+}
+.comparison-conclusion span { color: var(--orange); }
+
+/* Achievement leaderboard */
+.leaderboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: stretch;
+}
+.rank-first {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #f2d2aa;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255,199,91,.38), transparent 22%),
+    linear-gradient(145deg, #fffaf2, #fff1e5);
+  box-shadow: 0 24px 55px rgba(158,100,35,.12);
+}
+.rank-crown {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  color: #fff;
+  background: #e8a10e;
+  box-shadow: 0 8px 20px rgba(232,161,14,.22);
+}
+.rank-number {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  color: #bc7a08;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.trophy { color: #dca11e; margin: 4px 0 8px; filter: drop-shadow(0 10px 12px rgba(194,126,20,.18)); }
+.achiever-avatar {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #ffb44f, var(--orange));
+  box-shadow: 0 12px 28px rgba(244,123,32,.24);
+  font-weight: 900;
+}
+.rank-first h3 { margin: 10px 0 4px; font-size: 22px; }
+.achiever-score strong { display: block; color: var(--orange); font-size: 38px; letter-spacing: -2px; }
+.achiever-score small { margin-left: 3px; color: #999; font-size: 12px; letter-spacing: 0; }
+.leaderboard-skills { width: min(520px, calc(100% - 48px)); display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 18px; margin-top: 18px; }
+.leaderboard-skills > div > div { display: flex; justify-content: space-between; margin-bottom: 5px; color: #777; font-size: 10px; }
+.leaderboard-skills > div > div b { color: #444; }
+.leaderboard-skills i { display: block; height: 6px; overflow: hidden; border-radius: 6px; background: #efdfca; }
+.leaderboard-skills em { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #dda018, var(--orange)); }
+.celebration i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: .45;
+  animation: confetti 4s ease-in-out infinite;
+}
+.celebration i:nth-child(1) { left: 8%; top: 20%; }.celebration i:nth-child(2) { left: 18%; top: 12%; background:#e8a10e; animation-delay:-1s; }
+.celebration i:nth-child(3) { left: 82%; top: 18%; animation-delay:-2s; }.celebration i:nth-child(4) { left: 88%; top: 35%; background:#e8a10e; animation-delay:-.5s; }
+.celebration i:nth-child(5) { left: 12%; top: 58%; animation-delay:-2.5s; }.celebration i:nth-child(6) { left: 92%; top: 65%; background:#e8a10e; animation-delay:-1.5s; }
+.celebration i:nth-child(7) { left: 28%; top: 8%; animation-delay:-3s; }.celebration i:nth-child(8) { left: 72%; top: 8%; animation-delay:-.8s; }
+.rank-podium { display: grid; gap: 12px; }
+.rank-other {
+  display: grid;
+  grid-template-columns: 36px 42px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 238px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.rank-other.silver { background: linear-gradient(145deg, #fff, #f7f7f5); }
+.rank-other.bronze { background: linear-gradient(145deg, #fff, #fff7ef); }
+.other-rank { color: #777; font-size: 12px; font-weight: 900; }
+.other-avatar { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: #777; background: #efefec; }
+.rank-other.bronze .other-avatar { color: #bd6d22; background: #fff0df; }
+.rank-other h3 { margin: 0 0 4px; font-size: 13px; }
+.rank-other small { color: #999; font-size: 8px; }
+.rank-other strong { color: var(--orange); font-size: 20px; }
+.rank-other strong small { margin-left: 2px; }
+.leaderboard-message {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 850;
+  letter-spacing: -1.8px;
+}
+.leaderboard-message span { color: var(--orange); }
+@keyframes confetti {
+  0%, 100% { transform: translateY(0) scale(.8); opacity: .35; }
+  50% { transform: translateY(12px) scale(1.2); opacity: .75; }
+}
+
+@media (max-width: 720px) {
+  .success-journey,
+  .comparison,
+  .leaderboard { padding: 48px 0; }
+  .success-heading h2,
+  .comparison-heading h2,
+  .leaderboard-heading h2 { font-size: 36px; letter-spacing: -2px; }
+  .journey-timeline { padding-left: 0; }
+  .journey-progress { left: 23px; }
+  .success-step {
+    grid-template-columns: 38px 42px 1fr;
+    min-height: 108px;
+    gap: 9px;
+  }
+  .success-preview { display: none; }
+  .success-copy h3 { font-size: 14px; }
+  .success-copy p { font-size: 11px; }
+  .journey-outcome { margin: 28px 0 0 8px; padding: 24px 18px; }
+  .journey-outcome h3 { font-size: 26px; }
+  .outcome-list { grid-template-columns: 1fr 1fr; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .comparison-column { min-height: 0; }
+  .comparison-column.traditional { border-right: 0; border-bottom: 1px solid var(--line); }
+  .comparison-conclusion { font-size: 28px; }
+  .leaderboard-layout { grid-template-columns: 1fr; }
+  .rank-first { min-height: 480px; }
+  .leaderboard-skills { width: calc(100% - 32px); gap: 10px; }
+  .rank-podium { grid-template-columns: repeat(2, 1fr); }
+  .rank-other { grid-template-columns: 28px 38px 1fr; min-height: 180px; padding: 14px; }
+  .rank-other strong { grid-column: 3; }
+  .leaderboard-message { font-size: 26px; }
+}
+
 /* Compact, continuous page flow */
 .about {
   min-height: 0;
